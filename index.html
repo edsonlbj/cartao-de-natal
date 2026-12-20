@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#24425a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
     --ceu: #24425a;
@@ -21,7 +21,7 @@
     --papel: #f7f5ee;
     --tinta: #1f3a52;
     --mao: "Caveat", "Segoe Script", "Bradley Hand", cursive;
-    --livro: "IM Fell English", Georgia, serif;
+    --livro: "EB Garamond", Georgia, serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html { background: var(--ceu); }
@@ -50,7 +50,7 @@
   .fundo { inset: 0; z-index: 0; background: var(--noite); border-radius: 8px; box-shadow: 0 22px 45px #0b1c2a73; }
   .bilhete {
     z-index: 2; left: 4%; top: 4%; width: 92%; aspect-ratio: 3 / 2;
-    background: var(--papel); border-radius: 3px; overflow: hidden;
+    background: var(--noite); border-radius: 3px; overflow: hidden;
   }
   .arte { display: block; width: 100%; height: 100%; }
   .bolso { inset: 0; z-index: 3; width: 100%; height: 100%; }
@@ -96,14 +96,15 @@
     box-shadow: 0 22px 40px #0b1c2a59;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
   }
-  .versiculo { font-size: 1.12rem; line-height: 1.42; text-wrap: pretty; }
+  .versiculo { font-weight: 500; font-size: 1.16rem; line-height: 1.42; text-wrap: pretty; }
   .versiculo cite { display: block; margin-top: 4px; font-size: 1rem; color: var(--carmim); }
   .carta { margin-top: 20px; font: 500 1.5rem/1.24 var(--mao); }
   .carta p + p { margin-top: 10px; }
   .carta .assinatura { font-size: 1.95rem; font-weight: 600; color: var(--carmim); text-align: right; line-height: 1.1; }
   .palavra { display: inline-block; white-space: nowrap; }
   .letra { display: inline-block; opacity: 0; animation: escrever .22s ease-out forwards; }
-  @keyframes escrever { from { opacity: 0; clip-path: inset(-20% 100% -20% -20%); } to { opacity: 1; clip-path: inset(-20% -30% -20% -20%); } }
+  /* margens em em: as letras inclinadas passam bastante da própria largura */
+  @keyframes escrever { from { opacity: 0; clip-path: inset(-1em 100% -1em -1em); } to { opacity: 1; clip-path: inset(-1em); } }
   .pronto .letra { animation: none; opacity: 1; }
   .repetir {
     margin-top: 22px; padding: 11px 20px; min-height: 44px;
@@ -238,7 +239,7 @@ const CARTAO = {
     "Que o menino que nasceu em Belém encha a sua casa de paz, de alegria e de esperança, hoje e em todo o ano novo.",
     "Feliz Natal! Com carinho,"
   ],
-  assinatura: "Família [Sobrenome]"
+  assinatura: "Família Trindade Burgo"
 };
 
 const $ = id => document.getElementById(id);
